@@ -1,0 +1,426 @@
+/* Physics-based animation system — BYOA design system.
+ * Ported from redwood-mymind-clone-web reference for visual parity.
+ */
+
+/* ── Transition Tokens ── */
+
+:root {
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-gentle-spring: cubic-bezier(0.4, 0.8, 0.74, 1.0);
+  --ease-snappy: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-elastic: cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --ease-anticipate: cubic-bezier(0.38, -0.4, 0.74, 1);
+  --duration-instant: 75ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --touch-target-min: 44px;
+  --touch-target-comfortable: 48px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+/* ── Click Ripple ── */
+
+@keyframes click-ripple {
+  0% {
+    transform: scale(0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.click-ripple {
+  animation: click-ripple 400ms var(--ease-out-expo) forwards;
+}
+
+/* ── Bounce In ── */
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 200ms var(--ease-spring);
+}
+
+/* ── Pulse Ring ── */
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 107, 74, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(255, 107, 74, 0);
+  }
+}
+
+.pulse-ring-active {
+  animation: pulse-ring 300ms ease-out;
+}
+
+/* ── Physics Press ── */
+
+.physics-press {
+  transition: transform var(--duration-fast) var(--ease-snappy),
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.physics-press:active {
+  transform: scale(0.98);
+  transition-duration: var(--duration-instant);
+}
+
+/* ── Elastic Tap ── */
+
+.elastic-tap {
+  transition: transform var(--duration-fast) var(--ease-elastic);
+}
+
+.elastic-tap:active {
+  transform: scale(0.95);
+  transition-duration: var(--duration-instant);
+}
+
+/* ── Fade Up ── */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up var(--duration-normal) var(--ease-snappy) forwards;
+}
+
+/* ── Staggered Fade Up ── */
+
+.animate-fade-up-stagger {
+  opacity: 0;
+  animation: fade-up var(--duration-normal) var(--ease-snappy) forwards;
+  animation-delay: calc(var(--stagger-index, 0) * 20ms);
+}
+
+/* ── Toast Slide Up ── */
+
+.animate-slide-up {
+  animation: fade-up 200ms var(--ease-snappy) forwards;
+}
+
+/* ── Card Arrive ── */
+
+@keyframes card-arrive {
+  0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+  60% { opacity: 1; transform: scale(1.02) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-card-arrive {
+  animation: card-arrive 400ms var(--ease-spring) forwards;
+}
+
+/* ── Card Shimmer ── */
+
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.08) 50%, transparent 100%);
+  animation: shimmer-fast 1.8s ease-in-out infinite;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ── Tag Appear Stagger ── */
+
+@keyframes tag-appear {
+  from { opacity: 0; transform: scale(0.8) translateY(4px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-tag-stagger > * {
+  opacity: 0;
+  animation: tag-appear 200ms var(--ease-snappy) forwards;
+}
+
+.animate-tag-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.animate-tag-stagger > *:nth-child(2) { animation-delay: 80ms; }
+.animate-tag-stagger > *:nth-child(3) { animation-delay: 160ms; }
+.animate-tag-stagger > *:nth-child(4) { animation-delay: 240ms; }
+.animate-tag-stagger > *:nth-child(5) { animation-delay: 320ms; }
+
+/* ── Shimmer Fast ── */
+
+@keyframes shimmer-fast {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer-fast {
+  animation: shimmer-fast 2s infinite;
+}
+
+/* ── Scale In (Modal) ── */
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scale-in {
+  animation: scale-in var(--duration-fast) var(--ease-snappy) forwards;
+}
+
+/* ── Stagger Children ── */
+
+.stagger-children > * {
+  opacity: 0;
+  animation: fade-up var(--duration-normal) var(--ease-snappy) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 350ms; }
+
+/* ── Physics Pulse (Skeleton) ── */
+
+@keyframes physics-pulse {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+}
+
+.physics-pulse {
+  animation: physics-pulse 2s var(--ease-gentle-spring) infinite;
+}
+
+/* ── Serendipity Slide Animations ── */
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 300ms var(--ease-snappy) forwards;
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 300ms var(--ease-snappy) forwards;
+}
+
+/* ── Bounce Short ── */
+
+@keyframes bounce-short {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-short {
+  animation: bounce-short 0.6s ease-in-out infinite;
+}
+
+/* ── Modal Animations ── */
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 200ms var(--ease-snappy) forwards;
+}
+
+@keyframes backdrop-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-enter {
+  animation: backdrop-enter 150ms ease-out forwards;
+}
+
+@keyframes modal-vanish {
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+}
+
+.animate-modal-vanish {
+  animation: modal-vanish 150ms var(--ease-snappy) forwards;
+}
+
+@keyframes backdrop-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-backdrop-vanish {
+  animation: backdrop-vanish 120ms ease-out forwards;
+}
+
+/* ── Subtle Shake (Error) ── */
+
+@keyframes subtle-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-subtle-shake {
+  animation: subtle-shake 400ms ease-out;
+}
+
+/* ── Badge Pulse ── */
+
+@keyframes badge-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-badge-pulse {
+  animation: badge-pulse 250ms var(--ease-snappy) forwards;
+}
+
+/* ── Analyzing Indicator ── */
+
+.analyzing-indicator {
+  position: relative;
+  overflow: hidden;
+}
+
+.analyzing-indicator::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  animation: analyzing-glow 2s ease-in-out infinite;
+}
+
+@keyframes analyzing-glow {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+}
+
+.analyzing-text {
+  display: inline-block;
+}
+
+.analyzing-text::after {
+  content: '...';
+  display: inline-block;
+  width: 1.5em;
+  text-align: left;
+  animation: analyzing-dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes analyzing-dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+  100% { content: ''; }
+}

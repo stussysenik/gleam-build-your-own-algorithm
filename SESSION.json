@@ -1,0 +1,107 @@
+[
+  {
+    "timestamp": "2026-04-25T00:58:00+02:00",
+    "intent": "Verify source and target paths before porting BYOA into Gleam",
+    "tool": "exec_command",
+    "rationale": "Positive verification of the empty target directory and the source Redwood repository was required before relying on either path.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T01:02:00+02:00",
+    "intent": "Install Gleam and scaffold a JavaScript-targeted project",
+    "tool": "exec_command",
+    "rationale": "The environment had Erlang and Node but no Gleam compiler, so the toolchain had to be installed before any rewrite could build.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T01:11:00+02:00",
+    "intent": "Implement the first-pass Lustre rewrite and build verification",
+    "tool": "apply_patch",
+    "rationale": "The target repo needed typed source modules, styling, tests, and a reproducible build script rather than a placeholder scaffold.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T01:45:00+02:00",
+    "intent": "Plan the full remaining BYOA port using local OpenSpec artifacts",
+    "tool": "apply_patch",
+    "rationale": "The user requested OpenSpec-driven continuation and a teachable roadmap, so the repo needed a local proposal, design brief, and phased task list instead of relying on source-repo context alone.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:02:00+02:00",
+    "intent": "Port the remaining major Redwood app surfaces into the Lustre rewrite",
+    "tool": "apply_patch",
+    "rationale": "Route parity required extending the immutable model and typed seed data so landing, auth, archive, trash, review, editor, and space detail all function without backend services.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:08:00+02:00",
+    "intent": "Validate the expanded route-parity slice",
+    "tool": "exec_command",
+    "rationale": "The richer port changed core model, fixtures, and tests, so formatting, tests, and the build script had to pass again before the batch could be considered complete.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:32:00+02:00",
+    "intent": "Finish the remaining local OpenSpec scope for routing, reducers, and adapter seams",
+    "tool": "apply_patch",
+    "rationale": "The application needed pure route parsing, browser history sync, richer local product behaviors, and explicit boundary modules so the Gleam port could stand as a complete local-first application rather than a route demo.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:39:00+02:00",
+    "intent": "Validate routing, build output, and duplication/security regressions for the final local-first batch",
+    "tool": "exec_command",
+    "rationale": "The final batch changed core navigation, reducer behavior, and browser integration, so tests, the repro build, and a semgrep scan were required before declaring the application complete.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T01:54:37+02:00",
+    "intent": "Add a browser-local AI seam and inherit more of the Redwood BYOA design system",
+    "tool": "apply_patch",
+    "rationale": "The Lustre port needed working AI-assisted capture and review flows plus sharper token-level alignment with the source app before it could be considered feature-complete locally.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:18:00+02:00",
+    "intent": "Promote the BYOA styling into a local design system with an in-app Storybook",
+    "tool": "apply_patch",
+    "rationale": "The app needed explicit design ownership artifacts, reusable UI atoms, token sources, and a live Gleam-native component lab instead of a monolithic stylesheet and implicit foundations.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T02:21:00+02:00",
+    "intent": "Add Bun wrapper commands and capture the local dev workflow in OpenSpec",
+    "tool": "apply_patch",
+    "rationale": "The app already ran through Gleam/Lustre, but the repo still lacked a single obvious dev command and an explicit next-slice plan for users who want to apply OpenSpec changes directly.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T03:05:00+02:00",
+    "intent": "Introduce a Rails API backend for the Gleam BYOA port",
+    "tool": "apply_patch",
+    "rationale": "The frontend had reached local-first parity, but the product still lacked a persistent backend. This batch added a Ruby-2.6-compatible Rails API, seeded domain models, repo-level run scripts, and OpenSpec artifacts for the new architecture.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T03:00:13+02:00",
+    "intent": "Finish the Rails cutover by wiring the frontend to HTTP adapters and documenting the repo",
+    "tool": "apply_patch",
+    "rationale": "The repo already had both runtimes, but the frontend still behaved like persistence was local. This batch added bootstrap and mutation adapters, refreshed OpenSpec, replaced placeholder READMEs, and revalidated the full stack.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T03:10:00+02:00",
+    "intent": "Lock route fidelity and design parity with clean pathname routing and Playwright",
+    "tool": "apply_patch",
+    "rationale": "The app claimed direct routes such as /login and /storybook, but the browser adapter still depended on hash-only routing. This batch fixed the browser boundary, canonicalized protected deep links on init, added headless Playwright smoke and screenshot baselines, and folded the new checks into repro validation.",
+    "result_code": 0
+  },
+  {
+    "timestamp": "2026-04-25T03:30:00+02:00",
+    "intent": "Finish interactive browser coverage for the default graph surface",
+    "tool": "apply_patch",
+    "rationale": "The route suite only proved that authenticated navigation worked. This batch added graph-route interaction coverage for default renderer state, node selection, and renderer toggling, and hardened the shared toggle primitive with pressed-state semantics for stable UI assertions.",
+    "result_code": 0
+  }
+]

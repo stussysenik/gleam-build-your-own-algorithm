@@ -1,0 +1,34 @@
+# Session Log
+
+- Intent: port the Redwood `main` branch of BYOA into the empty `gleam-build-your-own-algorithm` workspace.
+- Verification:
+  - Confirmed the target directory was empty and not a git repository.
+  - Confirmed `/Users/s3nik/Desktop/redwood-mymind-clone-web` exists and inspected its `main` branch routes, README, and design context.
+  - Confirmed no local `DESIGN.md` exists in the target workspace and used the source repo's `.impeccable.md` design context plus the global fallback manifest.
+- Implementation:
+  - Installed `gleam` and scaffolded a JavaScript-targeted Gleam app.
+  - Added `lustre` and `lustre_dev_tools`.
+  - Replaced the starter with a typed Lustre SPA that ports BYOA's primary shell: library, spaces, graph, serendipity, and settings.
+  - Added a static stylesheet via Lustre's `assets/` pipeline and a greenfield `repro.sh` build check.
+  - Added a local OpenSpec change for route-level parity and expanded it into a full-port roadmap plus design brief.
+  - Extended the Lustre model so cards, review items, auth state, and route state all live in immutable local data.
+  - Ported the missing Redwood surfaces into the local rewrite: landing, login, signup, archive, trash, space detail, review, and editor.
+  - Added teaching comments at architecture boundaries and updated tests to match the richer fixture set.
+  - Finished the next OpenSpec slice by extracting pure route and boundary modules for auth, cards, search, review, export, and browser URL sync.
+  - Added hash-history route parity with auth gating, redirect-aware login, and deep-link support for space detail routes inside the static Lustre build.
+  - Expanded local product behavior with editable review proposals, capture/save flows, graph renderer and weight controls, graph detail affordances, and export previews.
+  - Added a browser-local AI seam with persisted enablement, capture analysis, and review rewrites so the Lustre port can demonstrate working AI-assisted flows without waiting on backend adapters.
+  - Tightened the Lustre token layer toward the Redwood BYOA design system by sharpening radii, keeping system typography, and adding explicit AI status affordances to settings, editor, and review surfaces.
+  - Took ownership of the local design system by adding a repo-level `DESIGN.md`, a Token Studio-style token source, split CSS foundations (`tokens`, `important`, `components`), reusable UI atoms, and an in-app Storybook route wired to the same immutable model as production screens.
+  - Added a Bun task-runner entrypoint plus an OpenSpec change for the local dev workflow so the shortest path to running the app is now `bun run dev`.
+  - Added a Rails API under `backend/`, pinned to a Ruby-2.6-compatible gem set through `.rails-bootstrap/`, with SQLite persistence, seeded BYOA models, API endpoints, and root scripts for setup, smoke tests, and dual-runtime development.
+  - Replaced the frontend's local auth/card/review repository writes with a Rails-backed HTTP adapter, added a bootstrap endpoint for hydration, and rewrote the repo READMEs so the two-runtime architecture explains itself without chat context.
+  - Revalidated the batch with `gleam test`, `./repro.sh`, and `semgrep --config auto src test`.
+  - Replaced the browser hash-only route adapter with clean pathname support, canonicalized protected-route deep links during app init, and added Playwright smoke plus screenshot baselines for landing, login, and authenticated storybook flows.
+  - Extended Playwright into the authenticated graph route so the default graph surface, its renderer controls, and node-selection behavior are now exercised as an end-to-end interactive flow rather than only a shell-level route check.
+  - Added pressed-state accessibility to shared toggle buttons so graph controls expose stable active-state semantics to both users and tests.
+- Current limitations:
+  - This is still a local-data port, not a backend rewrite of Redwood, GraphQL, Prisma, Supabase, Pinecone, or the Elixir enrichment service.
+  - Client navigation now uses clean pathname routing in development and local verification; static hosting still needs rewrite support if deep links must work without a hash fallback.
+  - Auth is still intentionally lightweight: the frontend now signs in against Rails, but there is no production-grade session/token layer yet.
+  - The new AI behavior is a deterministic browser-local classifier seam, not a hosted LLM or the full Redwood local-model runtime.
